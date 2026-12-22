@@ -9,9 +9,7 @@ import {
   Award,
   ChevronDown,
   Gift,
-  Clock,
   Calendar,
-  Monitor,
   Briefcase,
   Users,
   Layers,
@@ -154,37 +152,6 @@ export const HomePage: React.FC = () => {
       ],
       link: '/programs',
       featured: false,
-    },
-  ];
-
-  const programStructure = [
-    {
-      step: '01',
-      icon: <Clock className="w-5 h-5 text-brand-300" />,
-      label: 'Duration',
-      value: '3 Months',
-      sub: '12-week structured journey',
-    },
-    {
-      step: '02',
-      icon: <Calendar className="w-5 h-5 text-brand-300" />,
-      label: 'Schedule',
-      value: 'Monday to Friday',
-      sub: 'Weekends completely off',
-    },
-    {
-      step: '03',
-      icon: <Monitor className="w-5 h-5 text-brand-300" />,
-      label: 'Session',
-      value: '45 Minutes Daily',
-      sub: 'Focused live interaction',
-    },
-    {
-      step: '04',
-      icon: <Sparkles className="w-5 h-5 text-brand-300" />,
-      label: 'Delivery Mode',
-      value: '100% Live Online',
-      sub: 'Via the ALYSTRO App',
     },
   ];
 
@@ -483,62 +450,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 5. Program Structure — How the Program Runs */}
-      <section className="py-10 sm:py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative bg-hero-dark rounded-3xl border border-navy-800 p-6 sm:p-10 lg:p-12 overflow-hidden shadow-elevated">
-            {/* Subtle blue ambient glow */}
-            <div
-              className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_80%_0%,rgba(22,139,255,0.22),transparent_55%)]"
-              aria-hidden="true"
-            />
-            <div className="relative z-10">
-              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 sm:mb-10 text-center lg:text-left">
-                <div>
-                  <Badge variant="navy" className="mb-3">Program Structure</Badge>
-                  <h2 className="text-2xl sm:text-4xl font-extrabold text-white font-display tracking-tight">
-                    How the Program Runs
-                  </h2>
-                  <p className="text-slate-300 text-xs sm:text-sm mt-2 max-w-xl mx-auto lg:mx-0">
-                    Designed to fit smoothly alongside regular school academics — just 45 focused minutes a day.
-                  </p>
-                </div>
-                <div className="inline-flex items-center justify-center gap-2 self-center lg:self-auto px-4 py-2 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                  Saturday &amp; Sunday Off
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {programStructure.map((item) => (
-                  <div
-                    key={item.label}
-                    className="group relative bg-white/[0.06] hover:bg-white/[0.1] backdrop-blur-sm rounded-2xl p-5 border border-white/10 hover:border-brand-400/40 transition-all duration-200"
-                  >
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="w-11 h-11 rounded-xl bg-brand-500/20 border border-brand-400/25 flex items-center justify-center group-hover:scale-105 transition-transform">
-                        {item.icon}
-                      </div>
-                      <span className="text-[11px] font-extrabold tracking-widest text-brand-300/60">
-                        {item.step}
-                      </span>
-                    </div>
-                    <p className="text-[11px] font-bold text-brand-300 uppercase tracking-wider mb-1">
-                      {item.label}
-                    </p>
-                    <p className="text-lg font-extrabold text-white font-display leading-snug">
-                      {item.value}
-                    </p>
-                    <p className="text-xs text-slate-400 mt-1">{item.sub}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5b. Interactive ALYSTRO Assistant Phone Chat Guide */}
+      {/* 5. Interactive ALYSTRO Assistant Phone Chat Guide */}
       <InteractiveChatGuide onOpenDemoModal={() => setDemoModalOpen(true)} />
 
       {/* 6. Our Programs */}
