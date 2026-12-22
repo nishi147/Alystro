@@ -160,19 +160,27 @@ export const PublicNavbar: React.FC<PublicNavbarProps> = ({ onOpenDemoModal }) =
           <div className="pt-4 border-t border-navy-800 space-y-2.5">
             {isAuthenticated ? (
               <>
-                <Link to={getDashboardPath()} onClick={() => setMobileMenuOpen(false)}>
+                <Link to={getDashboardPath()} onClick={() => setMobileMenuOpen(false)} className="block">
                   <Button variant="primary" className="w-full">
                     Go to Dashboard ({user?.role})
                   </Button>
                 </Link>
-                <Button variant="outline" className="w-full text-white border-white/20" onClick={() => logout()}>
+                <Button
+                  variant="outline"
+                  className="w-full bg-white/10 text-white border-white/25 hover:bg-white/20 hover:text-white hover:border-white/40"
+                  onClick={() => logout()}
+                >
                   Sign Out
                 </Button>
               </>
             ) : (
               <>
-                <Link to="/login" onClick={() => setMobileMenuOpen(false)}>
-                  <Button variant="outline" className="w-full text-white border-white/20 hover:bg-white/10">
+                <Link to="/login" onClick={() => setMobileMenuOpen(false)} className="block">
+                  <Button
+                    variant="outline"
+                    className="w-full bg-white/10 text-white border-white/25 hover:bg-white/20 hover:text-white hover:border-white/40"
+                    leftIcon={<LogIn className="w-4 h-4" />}
+                  >
                     Portal Login
                   </Button>
                 </Link>

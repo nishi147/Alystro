@@ -18,6 +18,7 @@ import {
   Sprout,
   Zap,
   Rocket,
+  Star,
 } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
@@ -165,6 +166,34 @@ export const HomePage: React.FC = () => {
   ];
 
   const studentWorks = featuredHomeProjects;
+
+  const reviews = [
+    {
+      name: 'Aarav, 14',
+      role: 'Learned AI & Python Coding',
+      quote:
+        'ALYSTRO is awesome! I built my first interactive web project and AI study assistant during the live classes. The mentors make every topic fun and easy!',
+      initials: 'AS',
+      avatarClass: 'bg-pink-100 text-pink-700',
+    },
+    {
+      name: 'Priya S.',
+      role: 'Parent • Class 8 Student',
+      quote:
+        'As a parent, I love how structured and safe the classes are. Just 45 minutes a day alongside school, and my daughter genuinely looks forward to every session.',
+      initials: 'PS',
+      avatarClass: 'bg-sky-100 text-sky-700',
+      elevated: true,
+    },
+    {
+      name: 'Rajesh M.',
+      role: 'Parent • Class 10 Student',
+      quote:
+        'The 3-day free demo convinced us immediately. My son went from just scrolling on his phone to editing real videos and building a proper digital portfolio!',
+      initials: 'RM',
+      avatarClass: 'bg-emerald-100 text-emerald-700',
+    },
+  ];
 
   const faqs = [
     {
@@ -654,6 +683,82 @@ export const HomePage: React.FC = () => {
           {/* Mobile swipe indicator */}
           <div className="flex sm:hidden items-center justify-center gap-1.5 mt-2.5 text-[11px] text-slate-400 font-medium">
             <span>← Swipe to see student projects →</span>
+          </div>
+        </div>
+      </section>
+
+      {/* 9b. Reviews / Testimonials — Stories from our Superstars */}
+      <section className="relative py-16 sm:py-24 bg-gradient-to-b from-brand-50/60 via-sky-50/40 to-white border-t border-brand-100/70 overflow-hidden">
+        {/* Subtle decorative dots & rings */}
+        <div
+          className="absolute inset-0 pointer-events-none opacity-60"
+          aria-hidden="true"
+        >
+          <span className="hidden sm:block absolute top-14 left-[8%] w-3 h-3 rounded-full bg-brand-200/70" />
+          <span className="hidden sm:block absolute bottom-16 left-[12%] w-8 h-8 rounded-full border-2 border-dashed border-brand-200/80" />
+          <span className="hidden sm:block absolute top-20 right-[10%] w-4 h-4 rounded-full bg-amber-200/70" />
+          <span className="hidden sm:block absolute bottom-14 right-[8%] w-10 h-10 rounded-full border-2 border-sky-200/80" />
+        </div>
+
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-navy-950 font-display tracking-tight">
+              Stories from our{' '}
+              <span className="text-hero-gradient">Superstars!</span>
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-500 mt-2">
+              Hear what students and parents say about learning with ALYSTRO.
+            </p>
+          </div>
+
+          {/* Swipeable on mobile, staggered 3-column grid on desktop */}
+          <div className="flex md:grid md:grid-cols-3 gap-5 md:gap-7 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-4 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 no-scrollbar items-center">
+            {reviews.map((review) => (
+              <div
+                key={review.name}
+                className={`w-[84vw] max-w-[330px] md:w-auto md:max-w-none shrink-0 snap-center bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/80 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between min-h-[250px] ${
+                  review.elevated
+                    ? 'md:-translate-y-4 md:hover:-translate-y-5 border-brand-200/80 shadow-card'
+                    : ''
+                }`}
+              >
+                <div>
+                  {/* 5 Golden Stars */}
+                  <div className="flex items-center gap-1 mb-5" aria-label="5 out of 5 stars">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star
+                        key={i}
+                        className="w-4 h-4 sm:w-5 sm:h-5 fill-amber-400 text-amber-400"
+                      />
+                    ))}
+                  </div>
+
+                  {/* Quote */}
+                  <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed font-medium">
+                    &ldquo;{review.quote}&rdquo;
+                  </p>
+                </div>
+
+                {/* Author */}
+                <div className="flex items-center gap-3.5 mt-7 pt-1">
+                  <div
+                    className={`w-11 h-11 rounded-full flex items-center justify-center text-sm font-extrabold shrink-0 shadow-sm ${review.avatarClass}`}
+                  >
+                    {review.initials}
+                  </div>
+                  <div>
+                    <p className="text-sm font-extrabold text-navy-950 leading-tight">
+                      {review.name}
+                    </p>
+                    <p className="text-xs text-slate-500 mt-0.5">{review.role}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex md:hidden items-center justify-center gap-1.5 mt-2 text-[11px] text-slate-400 font-medium">
+            <span>← Swipe to read more stories →</span>
           </div>
         </div>
       </section>
