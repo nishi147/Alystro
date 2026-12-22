@@ -17,17 +17,24 @@ import {
   Layers,
   TrendingUp,
   School,
+  Sprout,
+  Zap,
+  Rocket,
 } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
 import { Card } from '../../components/ui/Card';
 import { BookDemoModal } from '../../components/modals/BookDemoModal';
+import { ProjectPreviewModal } from '../../components/modals/ProjectPreviewModal';
+import { InteractiveChatGuide } from '../../components/home/InteractiveChatGuide';
+import { featuredHomeProjects, StudentProject } from '../../data/studentProjects';
 
 // ── Hero classroom photo — replace this path to swap the image easily ──────────
 const HERO_CLASSROOM_IMAGE = '/images/indian_classroom_workshop.jpg';
 
 export const HomePage: React.FC = () => {
   const [demoModalOpen, setDemoModalOpen] = useState(false);
+  const [selectedProject, setSelectedProject] = useState<StudentProject | null>(null);
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
 
   const stats = [
@@ -39,33 +46,62 @@ export const HomePage: React.FC = () => {
 
   const whatWeTeach = [
     {
+      num: '01',
       title: 'Artificial Intelligence',
       desc: 'Real AI tools, smart prompting, and responsible use — skills the world is demanding now.',
-      icon: <Sparkles className="w-6 h-6 text-brand-400" />,
+      tags: ['AI Tools', 'Smart Prompting', 'AI Safety'],
+      icon: <Sparkles className="w-6 h-6 text-brand-600" />,
+      iconBg: 'bg-brand-50 border-brand-100 group-hover:bg-brand-500 group-hover:border-brand-500 group-hover:text-white',
+      accentBar: 'from-brand-500 to-sky-400',
+      tagClass: 'bg-brand-50 text-brand-700 border-brand-100',
+      borderHover: 'hover:border-brand-300',
     },
     {
+      num: '02',
       title: 'Video Editing',
       desc: 'Creative content production skills that open doors in the modern digital economy.',
-      icon: <Video className="w-6 h-6 text-rose-400" />,
+      tags: ['Storytelling', 'Reels & Cuts', 'Color & Audio'],
+      icon: <Video className="w-6 h-6 text-rose-600" />,
+      iconBg: 'bg-rose-50 border-rose-100 group-hover:bg-rose-500 group-hover:border-rose-500 group-hover:text-white',
+      accentBar: 'from-rose-500 to-pink-400',
+      tagClass: 'bg-rose-50 text-rose-700 border-rose-100',
+      borderHover: 'hover:border-rose-300',
     },
     {
+      num: '03',
       title: 'Coding',
       desc: 'From fundamentals to real projects — students learn to think like builders, not just users.',
-      icon: <Code2 className="w-6 h-6 text-emerald-400" />,
+      tags: ['Web Basics', 'Logic & Python', 'Mini Projects'],
+      icon: <Code2 className="w-6 h-6 text-emerald-600" />,
+      iconBg: 'bg-emerald-50 border-emerald-100 group-hover:bg-emerald-500 group-hover:border-emerald-500 group-hover:text-white',
+      accentBar: 'from-emerald-500 to-teal-400',
+      tagClass: 'bg-emerald-50 text-emerald-700 border-emerald-100',
+      borderHover: 'hover:border-emerald-300',
     },
     {
+      num: '04',
       title: 'Freelancing',
       desc: 'Portfolio building, client communication and real-world digital work awareness for every student.',
-      icon: <Briefcase className="w-6 h-6 text-amber-400" />,
+      tags: ['Portfolios', 'Client Pitch', 'Digital Work'],
+      icon: <Briefcase className="w-6 h-6 text-amber-600" />,
+      iconBg: 'bg-amber-50 border-amber-100 group-hover:bg-amber-500 group-hover:border-amber-500 group-hover:text-white',
+      accentBar: 'from-amber-500 to-orange-400',
+      tagClass: 'bg-amber-50 text-amber-700 border-amber-100',
+      borderHover: 'hover:border-amber-300',
     },
   ];
 
   const programs = [
     {
       grade: 'Classes 6–7',
+      level: 'Level 01',
       title: 'Foundation Level',
       tagline: 'Build curiosity, creativity and strong digital basics from an early age.',
-      icon: '🌱',
+      icon: <Sprout className="w-5 h-5 text-emerald-600" />,
+      iconWrap: 'bg-emerald-50 border-emerald-200/70',
+      badgeClass: 'text-emerald-700 bg-emerald-50 border-emerald-200/70',
+      topBar: 'from-emerald-500 to-teal-400',
+      ctaClass: 'bg-slate-50 text-navy-950 border border-slate-200 hover:bg-emerald-600 hover:text-white hover:border-emerald-600',
       highlights: [
         'What is AI and how AI tools work',
         'Basic & safe use of AI tools',
@@ -75,13 +111,18 @@ export const HomePage: React.FC = () => {
         'Small practical projects & intro to freelancing',
       ],
       link: '/programs',
-      color: 'border-blue-200 hover:border-brand-400',
+      featured: false,
     },
     {
       grade: 'Classes 8–10',
+      level: 'Level 02',
       title: 'Skill Development Level',
       tagline: 'Help students turn technology into practical skills and creative opportunities.',
-      icon: '⚡',
+      icon: <Zap className="w-5 h-5 text-brand-600" />,
+      iconWrap: 'bg-brand-50 border-brand-200/80',
+      badgeClass: 'text-brand-700 bg-brand-50 border-brand-200/80',
+      topBar: 'from-brand-500 to-sky-400',
+      ctaClass: 'bg-brand-500 text-white shadow-lg shadow-brand-500/25 hover:bg-brand-600',
       highlights: [
         'AI tools and smart prompting techniques',
         'Practical coding and small projects',
@@ -91,13 +132,18 @@ export const HomePage: React.FC = () => {
         'Weekly practical assignments',
       ],
       link: '/programs',
-      color: 'border-indigo-200 hover:border-indigo-400',
+      featured: true,
     },
     {
       grade: 'Classes 11–12',
+      level: 'Level 03',
       title: 'Advanced & Career Ready',
       tagline: 'Prepare students for higher studies, digital careers, freelancing and future opportunities.',
-      icon: '🚀',
+      icon: <Rocket className="w-5 h-5 text-indigo-600" />,
+      iconWrap: 'bg-indigo-50 border-indigo-200/70',
+      badgeClass: 'text-indigo-700 bg-indigo-50 border-indigo-200/70',
+      topBar: 'from-indigo-500 to-violet-500',
+      ctaClass: 'bg-slate-50 text-navy-950 border border-slate-200 hover:bg-indigo-600 hover:text-white hover:border-indigo-600',
       highlights: [
         'Advanced AI tools and productivity techniques',
         'Coding with real-world projects',
@@ -107,15 +153,39 @@ export const HomePage: React.FC = () => {
         'Career-focused digital skills',
       ],
       link: '/programs',
-      color: 'border-sky-200 hover:border-sky-400',
+      featured: false,
     },
   ];
 
   const programStructure = [
-    { icon: <Clock className="w-5 h-5 text-brand-500" />, label: 'Duration', value: '3 Months' },
-    { icon: <Calendar className="w-5 h-5 text-brand-500" />, label: 'Classes', value: 'Monday to Friday' },
-    { icon: <Monitor className="w-5 h-5 text-brand-500" />, label: 'Session', value: '45 Minutes Daily' },
-    { icon: <Sparkles className="w-5 h-5 text-brand-500" />, label: 'Mode', value: '100% Online via ALYSTRO App' },
+    {
+      step: '01',
+      icon: <Clock className="w-5 h-5 text-brand-300" />,
+      label: 'Duration',
+      value: '3 Months',
+      sub: '12-week structured journey',
+    },
+    {
+      step: '02',
+      icon: <Calendar className="w-5 h-5 text-brand-300" />,
+      label: 'Schedule',
+      value: 'Monday to Friday',
+      sub: 'Weekends completely off',
+    },
+    {
+      step: '03',
+      icon: <Monitor className="w-5 h-5 text-brand-300" />,
+      label: 'Session',
+      value: '45 Minutes Daily',
+      sub: 'Focused live interaction',
+    },
+    {
+      step: '04',
+      icon: <Sparkles className="w-5 h-5 text-brand-300" />,
+      label: 'Delivery Mode',
+      value: '100% Live Online',
+      sub: 'Via the ALYSTRO App',
+    },
   ];
 
   const whyAlystro = [
@@ -127,32 +197,7 @@ export const HomePage: React.FC = () => {
     { name: 'Certificates & Reports', desc: 'Certificates for every student plus regular progress reports for parents & schools.' },
   ];
 
-  const studentWorks = [
-    {
-      title: 'AI Art Project',
-      grade: 'Class 7',
-      category: 'AI Tools',
-      img: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=600',
-    },
-    {
-      title: 'Video Editing Project',
-      grade: 'Class 8',
-      category: 'Video Editing',
-      img: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&q=80&w=600',
-    },
-    {
-      title: 'Coding Project',
-      grade: 'Class 10',
-      category: 'Coding',
-      img: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=600',
-    },
-    {
-      title: 'Freelancing Portfolio',
-      grade: 'Class 11',
-      category: 'Freelancing',
-      img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=600',
-    },
-  ];
+  const studentWorks = featuredHomeProjects;
 
   const faqs = [
     {
@@ -376,109 +421,211 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 4. What We Teach */}
-      <section className="py-12 sm:py-20 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Badge variant="primary" className="mb-2 sm:mb-3">Core Curriculum</Badge>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-navy-950 font-display tracking-tight mb-2 sm:mb-4">
-            What We Teach
-          </h2>
-          <p className="text-slate-600 max-w-2xl mx-auto text-xs sm:text-base mb-6 sm:mb-14">
-            A comprehensive, grade-appropriate curriculum blending AI, Coding, Video Editing and Freelancing — real skills the world is demanding now.
-          </p>
+      <section className="py-16 sm:py-24 bg-slate-50 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+            <Badge variant="primary" className="mb-3">Core Curriculum</Badge>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-navy-950 font-display tracking-tight mb-3">
+              What We Teach
+            </h2>
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Four practical, future-ready pillars designed for Classes 6–12 — turning everyday screen time into real, career-building skills.
+            </p>
+          </div>
 
           {/* Swipeable slider on mobile, Grid on desktop */}
-          <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6 overflow-x-auto sm:overflow-visible snap-x snap-mandatory pb-3 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar text-left">
+          <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 overflow-x-auto sm:overflow-visible snap-x snap-mandatory pb-3 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar text-left">
             {whatWeTeach.map((item) => (
               <div
                 key={item.title}
-                className="w-[72vw] max-w-[270px] sm:w-auto sm:max-w-none shrink-0 snap-center bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all group flex flex-col justify-between"
+                className={`w-[78vw] max-w-[290px] sm:w-auto sm:max-w-none shrink-0 snap-center relative bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-soft hover:shadow-elevated hover:-translate-y-1.5 transition-all duration-300 group flex flex-col justify-between ${item.borderHover}`}
               >
-                <div>
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center mb-4 sm:mb-5 group-hover:bg-brand-50 transition-colors">
-                    {item.icon}
+                {/* Top gradient accent bar */}
+                <div className={`h-1.5 w-full bg-gradient-to-r ${item.accentBar}`} />
+
+                <div className="p-6 flex flex-col flex-1">
+                  <div className="flex items-start justify-between mb-5">
+                    <div className={`w-12 h-12 rounded-2xl border flex items-center justify-center transition-all duration-300 shadow-sm ${item.iconBg}`}>
+                      <span className="transition-colors duration-300 group-hover:[&_svg]:text-white">
+                        {item.icon}
+                      </span>
+                    </div>
+                    <span className="text-xs font-extrabold tracking-widest text-slate-300 group-hover:text-slate-400 transition-colors">
+                      {item.num}
+                    </span>
                   </div>
-                  <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-1.5 sm:mb-2">{item.title}</h3>
-                  <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">{item.desc}</p>
+
+                  <h3 className="text-lg font-extrabold text-navy-950 font-display mb-2 group-hover:text-brand-700 transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-500 leading-relaxed mb-5 flex-1">
+                    {item.desc}
+                  </p>
+
+                  <div className="flex flex-wrap gap-1.5 pt-4 border-t border-slate-100">
+                    {item.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${item.tagClass}`}
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
             ))}
           </div>
           {/* Mobile swipe indicator */}
-          <div className="flex sm:hidden items-center justify-center gap-1.5 mt-2.5 text-[11px] text-slate-400 font-medium">
-            <span>← Swipe to explore 4 subjects →</span>
+          <div className="flex sm:hidden items-center justify-center gap-1.5 mt-3 text-[11px] text-slate-400 font-medium">
+            <span>← Swipe to explore 4 pillars →</span>
           </div>
         </div>
       </section>
 
-      {/* 5. Program Structure */}
-      <section className="py-10 sm:py-12 bg-white border-y border-slate-100">
+      {/* 5. Program Structure — How the Program Runs */}
+      <section className="py-10 sm:py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-6 sm:mb-10">
-            <Badge variant="primary" className="mb-2">Program Structure</Badge>
-            <h2 className="text-xl sm:text-3xl font-extrabold text-navy-950 font-display">How the Program Runs</h2>
-          </div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            {programStructure.map((item) => (
-              <div key={item.label} className="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200 text-center">
-                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-brand-50 flex items-center justify-center mx-auto mb-2 sm:mb-3">
-                  {item.icon}
+          <div className="relative bg-hero-dark rounded-3xl border border-navy-800 p-6 sm:p-10 lg:p-12 overflow-hidden shadow-elevated">
+            {/* Subtle blue ambient glow */}
+            <div
+              className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_80%_0%,rgba(22,139,255,0.22),transparent_55%)]"
+              aria-hidden="true"
+            />
+            <div className="relative z-10">
+              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 sm:mb-10 text-center lg:text-left">
+                <div>
+                  <Badge variant="navy" className="mb-3">Program Structure</Badge>
+                  <h2 className="text-2xl sm:text-4xl font-extrabold text-white font-display tracking-tight">
+                    How the Program Runs
+                  </h2>
+                  <p className="text-slate-300 text-xs sm:text-sm mt-2 max-w-xl mx-auto lg:mx-0">
+                    Designed to fit smoothly alongside regular school academics — just 45 focused minutes a day.
+                  </p>
                 </div>
-                <p className="text-[10px] sm:text-xs font-semibold text-slate-400 uppercase tracking-wider mb-0.5 sm:mb-1">{item.label}</p>
-                <p className="text-xs sm:text-sm font-bold text-navy-950">{item.value}</p>
+                <div className="inline-flex items-center justify-center gap-2 self-center lg:self-auto px-4 py-2 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                  Saturday &amp; Sunday Off
+                </div>
               </div>
-            ))}
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {programStructure.map((item) => (
+                  <div
+                    key={item.label}
+                    className="group relative bg-white/[0.06] hover:bg-white/[0.1] backdrop-blur-sm rounded-2xl p-5 border border-white/10 hover:border-brand-400/40 transition-all duration-200"
+                  >
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="w-11 h-11 rounded-xl bg-brand-500/20 border border-brand-400/25 flex items-center justify-center group-hover:scale-105 transition-transform">
+                        {item.icon}
+                      </div>
+                      <span className="text-[11px] font-extrabold tracking-widest text-brand-300/60">
+                        {item.step}
+                      </span>
+                    </div>
+                    <p className="text-[11px] font-bold text-brand-300 uppercase tracking-wider mb-1">
+                      {item.label}
+                    </p>
+                    <p className="text-lg font-extrabold text-white font-display leading-snug">
+                      {item.value}
+                    </p>
+                    <p className="text-xs text-slate-400 mt-1">{item.sub}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
-          <p className="text-center text-[11px] sm:text-xs text-slate-400 mt-3 sm:mt-4">Saturday & Sunday Off — Balanced learning alongside regular education</p>
         </div>
-        
       </section>
 
-      {/* 6. Our Programs */}  
-      <section className="py-12 sm:py-20 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Badge variant="primary" className="mb-2 sm:mb-3">For Classes 6 to 12</Badge>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-navy-950 font-display tracking-tight mb-2 sm:mb-4">
-            Our Programs
-          </h2>
-          <p className="text-slate-600 max-w-2xl mx-auto text-xs sm:text-base mb-6 sm:mb-14">
-            A complete 3-month practical learning journey structured by class level so every student gets exactly what they need.
-          </p>
+      {/* 5b. Interactive ALYSTRO Assistant Phone Chat Guide */}
+      <InteractiveChatGuide onOpenDemoModal={() => setDemoModalOpen(true)} />
+
+      {/* 6. Our Programs */}
+      <section className="py-16 sm:py-24 bg-slate-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
+            <Badge variant="primary" className="mb-3">For Classes 6 to 12</Badge>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-navy-950 font-display tracking-tight mb-3">
+              Our Programs
+            </h2>
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+              A 3-month practical learning journey tailored by class group — so every student builds confidence at the right pace.
+            </p>
+          </div>
 
           {/* Swipeable slider on mobile, Grid on desktop */}
-          <div className="flex md:grid md:grid-cols-3 gap-4 md:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-3 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 no-scrollbar text-left">
+          <div className="flex md:grid md:grid-cols-3 gap-5 md:gap-7 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-4 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 no-scrollbar items-stretch">
             {programs.map((prog) => (
               <div
                 key={prog.title}
-                className={`w-[85vw] max-w-[320px] md:w-auto md:max-w-none shrink-0 snap-center rounded-2xl border bg-white p-5 sm:p-8 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all flex flex-col justify-between ${prog.color}`}
+                className={`w-[86vw] max-w-[340px] md:w-auto md:max-w-none shrink-0 snap-center relative rounded-3xl overflow-hidden bg-white transition-all duration-300 flex flex-col justify-between hover:-translate-y-1.5 ${
+                  prog.featured
+                    ? 'border-2 border-brand-500 shadow-elevated md:-mt-3 md:mb-3'
+                    : 'border border-slate-200 shadow-soft hover:shadow-card hover:border-slate-300'
+                }`}
               >
-                <div>
-                  <div className="flex items-center justify-between mb-3 sm:mb-4">
-                    <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-brand-600 bg-brand-50 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full border border-brand-200/60">
-                      {prog.grade}
-                    </span>
-                    <span className="text-2xl">{prog.icon}</span>
+                {/* Top gradient bar */}
+                <div className={`h-2 w-full bg-gradient-to-r ${prog.topBar}`} />
+
+                <div className="p-6 sm:p-8 flex flex-col flex-1">
+                  {/* Top metadata row */}
+                  <div className="flex items-center justify-between gap-2 mb-5">
+                    <div className="flex items-center gap-2">
+                      <span className={`text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border ${prog.badgeClass}`}>
+                        {prog.grade}
+                      </span>
+                      {prog.featured && (
+                        <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand-500 text-white shadow-sm">
+                          Most Popular
+                        </span>
+                      )}
+                    </div>
+                    <div className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${prog.iconWrap}`}>
+                      {prog.icon}
+                    </div>
                   </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-1">{prog.title}</h3>
-                  <p className="text-xs sm:text-sm text-slate-500 mb-3 sm:mb-4 leading-relaxed italic line-clamp-2 md:line-clamp-none">
-                    Goal: {prog.tagline}
+
+                  {/* Title & goal */}
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-1">
+                    {prog.level}
                   </p>
-                  <ul className="space-y-1 sm:space-y-1.5 mb-5 sm:mb-6">
-                    {prog.highlights.slice(0, 5).map((h) => (
-                      <li key={h} className="text-xs text-slate-600 flex items-start gap-1.5 sm:gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
-                        <span className="line-clamp-1 sm:line-clamp-none">{h}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-navy-950 font-display mb-2">
+                    {prog.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-500 mb-6 leading-relaxed">
+                    {prog.tagline}
+                  </p>
+
+                  {/* Divider */}
+                  <div className="border-t border-slate-100 pt-5 mb-6 flex-1">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">
+                      What students learn
+                    </p>
+                    <ul className="space-y-2.5">
+                      {prog.highlights.map((h) => (
+                        <li key={h} className="text-xs sm:text-sm text-slate-700 flex items-start gap-2.5">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                          <span className="leading-snug">{h}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Bottom CTA button */}
+                  <Link
+                    to={prog.link}
+                    className={`w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 group ${prog.ctaClass}`}
+                  >
+                    Explore Full Curriculum
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </Link>
                 </div>
-                <Link to={prog.link} className="inline-flex items-center text-xs sm:text-sm font-bold text-brand-600 hover:text-brand-700 group mt-2 pt-3 border-t border-slate-100">
-                  Explore Full Curriculum <ArrowRight className="w-3.5 h-3.5 ml-1.5 group-hover:translate-x-1 transition-transform" />
-                </Link>
               </div>
             ))}
           </div>
           {/* Mobile swipe indicator */}
-          <div className="flex md:hidden items-center justify-center gap-1.5 mt-2.5 text-[11px] text-slate-400 font-medium">
+          <div className="flex md:hidden items-center justify-center gap-1.5 mt-2 text-[11px] text-slate-400 font-medium">
             <span>← Swipe to explore 3 class levels →</span>
           </div>
         </div>
@@ -550,23 +697,46 @@ export const HomePage: React.FC = () => {
           {/* Swipeable slider on mobile, Grid on desktop */}
           <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6 overflow-x-auto sm:overflow-visible snap-x snap-mandatory pb-3 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar">
             {studentWorks.map((work) => (
-              <div
-                key={work.title}
-                className="w-[70vw] max-w-[250px] sm:w-auto sm:max-w-none shrink-0 snap-center bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-soft group hover:shadow-card transition-all flex flex-col justify-between"
+              <button
+                key={work.id}
+                type="button"
+                onClick={() => setSelectedProject(work)}
+                className="w-[74vw] max-w-[270px] sm:w-auto sm:max-w-none shrink-0 snap-center text-left bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-soft group hover:shadow-card hover:border-brand-300 hover:-translate-y-1 active:scale-[0.98] transition-all flex flex-col justify-between cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
               >
                 <div>
-                  <div className="relative h-36 sm:h-44 overflow-hidden">
-                    <img src={work.img} alt={work.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-                    <span className="absolute top-2.5 left-2.5 bg-navy-950/80 backdrop-blur-sm text-white text-[10px] font-bold px-2 py-0.5 rounded-md">
+                  <div className="relative h-40 sm:h-44 overflow-hidden bg-navy-900">
+                    <img
+                      src={work.thumbnail}
+                      alt={work.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-navy-950/60 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity" />
+                    <span className="absolute top-2.5 left-2.5 bg-navy-950/80 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-0.5 rounded-md">
                       {work.grade}
                     </span>
+                    <span className="absolute bottom-2.5 right-2.5 bg-white/95 text-navy-950 text-[10px] font-bold px-2.5 py-1 rounded-full shadow-md flex items-center gap-1 group-hover:bg-brand-500 group-hover:text-white transition-colors">
+                      Tap to open <ArrowRight className="w-3 h-3" />
+                    </span>
                   </div>
-                  <div className="p-3.5 sm:p-4">
-                    <span className="text-[10px] sm:text-[11px] font-semibold text-brand-600 uppercase tracking-wider">{work.category}</span>
-                    <h4 className="text-xs sm:text-sm font-bold text-slate-900 mt-0.5">{work.title}</h4>
+                  <div className="p-4">
+                    <span className="text-[10px] sm:text-[11px] font-bold text-brand-600 uppercase tracking-wider">
+                      {work.categoryLabel}
+                    </span>
+                    <h4 className="text-sm font-bold text-slate-900 mt-1 line-clamp-1 group-hover:text-brand-700 transition-colors">
+                      {work.title}
+                    </h4>
+                    <p className="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
+                      {work.description}
+                    </p>
                   </div>
                 </div>
-              </div>
+                <div className="px-4 pb-3.5 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                  <span className="font-semibold text-slate-600 truncate pr-2">{work.student}</span>
+                  <span className="font-bold text-brand-600 shrink-0 group-hover:translate-x-0.5 transition-transform">
+                    View →
+                  </span>
+                </div>
+              </button>
             ))}
           </div>
           {/* Mobile swipe indicator */}
@@ -638,6 +808,11 @@ export const HomePage: React.FC = () => {
       </section>
 
       <BookDemoModal isOpen={demoModalOpen} onClose={() => setDemoModalOpen(false)} />
+      <ProjectPreviewModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+        showViewAllButton
+      />
     </div>
   );
 };

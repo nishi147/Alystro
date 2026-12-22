@@ -19,6 +19,7 @@ import { CertificateVerificationPage } from './pages/public/CertificateVerificat
 import { LoginPage } from './pages/public/LoginPage';
 import { RegisterPage } from './pages/public/RegisterPage';
 import { ApplicationStatusPage } from './pages/public/ApplicationStatusPage';
+import { LegalPage } from './pages/public/LegalPage';
 
 import { SuperAdminDashboard } from './pages/admin/SuperAdminDashboard';
 import { SuperAdminSchoolsPage } from './pages/admin/SuperAdminSchoolsPage';
@@ -102,6 +103,9 @@ const AppContent: React.FC = () => {
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/application-status" element={<ApplicationStatusPage />} />
         <Route path="/forgot-password" element={<LoginPage />} />
+        <Route path="/terms" element={<LegalPage defaultTab="terms" />} />
+        <Route path="/privacy" element={<LegalPage defaultTab="privacy" />} />
+        <Route path="/legal" element={<LegalPage defaultTab="terms" />} />
 
         {/* Super Admin / Admin Routes */}
         <Route

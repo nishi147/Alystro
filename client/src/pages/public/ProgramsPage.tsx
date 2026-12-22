@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, Clock, Calendar, Award, ArrowRight, Sparkles, Code2, Video, Briefcase, CheckCircle2 } from 'lucide-react';
+import { Check, Minus, Clock, Calendar, Award, ArrowRight, Sparkles, Code2, Video, Briefcase, CheckCircle2 } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
 import { api } from '../../services/api';
@@ -118,22 +118,68 @@ export const ProgramsPage: React.FC = () => {
     return true;
   });
 
-  const comparisonFeatures = [
-    { name: 'Artificial Intelligence', c67: true, c810: true, c1112: true },
-    { name: 'Video Editing', c67: true, c810: true, c1112: true },
-    { name: 'Coding', c67: true, c810: true, c1112: true },
-    { name: 'Freelancing Awareness', c67: true, c810: true, c1112: true },
-    { name: 'Smart Prompting Techniques', c67: false, c810: true, c1112: true },
-    { name: 'Real-World Project Work', c67: false, c810: true, c1112: true },
-    { name: 'Portfolio Building', c67: false, c810: false, c1112: true },
-    { name: 'Professional Video Editing', c67: false, c810: false, c1112: true },
-    { name: 'Client Communication & PM', c67: false, c810: false, c1112: true },
-    { name: 'Career-Focused Digital Skills', c67: false, c810: false, c1112: true },
-    { name: 'Certificate of Completion', c67: true, c810: true, c1112: true },
-    { name: 'Duration', c67: '3 Months', c810: '3 Months', c1112: '3 Months' },
-    { name: 'Session Length', c67: '45 Mins', c810: '45 Mins', c1112: '45 Mins' },
-    { name: 'Schedule', c67: 'Mon–Fri', c810: 'Mon–Fri', c1112: 'Mon–Fri' },
+  const comparisonGroups = [
+    {
+      group: 'Core Subjects',
+      rows: [
+        { name: 'Artificial Intelligence', c67: true, c810: true, c1112: true },
+        { name: 'Video Editing', c67: true, c810: true, c1112: true },
+        { name: 'Coding', c67: true, c810: true, c1112: true },
+        { name: 'Freelancing Awareness', c67: true, c810: true, c1112: true },
+      ],
+    },
+    {
+      group: 'Skill Progression',
+      rows: [
+        { name: 'Smart Prompting Techniques', c67: false, c810: true, c1112: true },
+        { name: 'Real-World Project Work', c67: false, c810: true, c1112: true },
+        { name: 'Portfolio Building', c67: false, c810: false, c1112: true },
+        { name: 'Professional Video Editing', c67: false, c810: false, c1112: true },
+        { name: 'Client Communication & PM', c67: false, c810: false, c1112: true },
+        { name: 'Career-Focused Digital Skills', c67: false, c810: false, c1112: true },
+      ],
+    },
+    {
+      group: 'Program Format',
+      rows: [
+        { name: 'Certificate of Completion', c67: true, c810: true, c1112: true },
+        { name: 'Duration', c67: '3 Months', c810: '3 Months', c1112: '3 Months' },
+        { name: 'Session Length', c67: '45 Mins', c810: '45 Mins', c1112: '45 Mins' },
+        { name: 'Schedule', c67: 'Mon–Fri', c810: 'Mon–Fri', c1112: 'Mon–Fri' },
+      ],
+    },
   ];
+
+  const renderCell = (value: boolean | string, isPopular = false) => {
+    if (typeof value === 'boolean') {
+      return value ? (
+        <span
+          className={`inline-flex items-center justify-center w-6 h-6 rounded-full ${
+            isPopular
+              ? 'bg-emerald-500 text-white shadow-sm shadow-emerald-500/25'
+              : 'bg-emerald-50 text-emerald-600 border border-emerald-200/70'
+          }`}
+        >
+          <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+        </span>
+      ) : (
+        <span className="inline-flex items-center justify-center w-6 h-6 rounded-full text-slate-300">
+          <Minus className="w-3.5 h-3.5" />
+        </span>
+      );
+    }
+    return (
+      <span
+        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+          isPopular
+            ? 'bg-brand-100/80 text-brand-800'
+            : 'bg-slate-100 text-slate-700'
+        }`}
+      >
+        {value}
+      </span>
+    );
+  };
 
   return (
     <div className="min-h-screen bg-slate-50 py-12">
@@ -259,53 +305,117 @@ export const ProgramsPage: React.FC = () => {
           <span>← Swipe to explore 3 class levels →</span>
         </div>
 
-        {/* Compare Programs Table */}
-        <div className="bg-white rounded-3xl border border-slate-200 shadow-soft p-6 sm:p-10 mb-16">
-          <div className="text-center max-w-xl mx-auto mb-10">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-navy-950 font-display">Compare Programs</h2>
-            <p className="text-xs sm:text-sm text-slate-500 mt-1">Find the perfect curriculum for your school's grade levels.</p>
+        {/* Compare Programs Table — Compact, centered, scannable */}
+        <section className="max-w-4xl mx-auto mb-16">
+          <div className="text-center max-w-lg mx-auto mb-8">
+            <Badge variant="primary" className="mb-2">Quick Comparison</Badge>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-navy-950 font-display tracking-tight">
+              Compare Programs
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-500 mt-1.5">
+              See what’s included across each grade level at a glance.
+            </p>
           </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm border-collapse">
-              <thead>
-                <tr className="border-b border-slate-200 bg-slate-50/70">
-                  <th className="py-4 px-6 font-bold text-slate-900 rounded-l-xl">Features</th>
-                  <th className="py-4 px-6 font-bold text-slate-900 text-center">Classes 6–7<br /><span className="text-xs font-normal text-slate-400">Foundation</span></th>
-                  <th className="py-4 px-6 font-bold text-slate-900 text-center">Classes 8–10<br /><span className="text-xs font-normal text-slate-400">Skill Development</span></th>
-                  <th className="py-4 px-6 font-bold text-slate-900 text-center rounded-r-xl">Classes 11–12<br /><span className="text-xs font-normal text-slate-400">Advanced & Career Ready</span></th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {comparisonFeatures.map((row, idx) => (
-                  <tr key={idx} className="hover:bg-slate-50/40">
-                    <td className="py-4 px-6 font-medium text-slate-700">{row.name}</td>
-                    <td className="py-4 px-6 text-center">
-                      {typeof row.c67 === 'boolean' ? (
-                        row.c67 ? <Check className="w-5 h-5 text-emerald-500 mx-auto" /> : <span className="text-slate-300 font-bold">—</span>
-                      ) : (
-                        <span className="font-semibold text-slate-700">{row.c67}</span>
-                      )}
+
+          <div className="bg-white rounded-3xl border border-slate-200 shadow-card overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[600px] text-left border-collapse">
+                <thead>
+                  <tr className="bg-hero-dark text-white">
+                    <th className="py-4 px-5 w-[40%] text-xs font-bold uppercase tracking-wider text-slate-300">
+                      Curriculum Feature
+                    </th>
+                    <th className="py-4 px-3 w-[20%] text-center">
+                      <span className="block text-sm font-extrabold font-display">Classes 6–7</span>
+                      <span className="inline-block mt-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/10 text-emerald-300">
+                        Foundation
+                      </span>
+                    </th>
+                    <th className="py-4 px-3 w-[20%] text-center bg-brand-600/30 border-x border-brand-400/25">
+                      <span className="block text-sm font-extrabold font-display">Classes 8–10</span>
+                      <span className="inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-500 text-white shadow-sm">
+                        Most Popular
+                      </span>
+                    </th>
+                    <th className="py-4 px-3 w-[20%] text-center">
+                      <span className="block text-sm font-extrabold font-display">Classes 11–12</span>
+                      <span className="inline-block mt-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/10 text-indigo-300">
+                        Career Ready
+                      </span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {comparisonGroups.map((section) => (
+                    <React.Fragment key={section.group}>
+                      <tr className="bg-slate-50 border-y border-slate-200/80">
+                        <td
+                          colSpan={4}
+                          className="py-2 px-5 text-[10px] font-extrabold uppercase tracking-widest text-slate-500"
+                        >
+                          {section.group}
+                        </td>
+                      </tr>
+                      {section.rows.map((row) => (
+                        <tr
+                          key={row.name}
+                          className="border-b border-slate-100 last:border-b-0 hover:bg-slate-50/70 transition-colors"
+                        >
+                          <td className="py-2.5 px-5 text-xs sm:text-sm font-medium text-slate-700">
+                            {row.name}
+                          </td>
+                          <td className="py-2.5 px-3 text-center">
+                            {renderCell(row.c67)}
+                          </td>
+                          <td className="py-2.5 px-3 text-center bg-brand-50/45 border-x border-brand-100/70">
+                            {renderCell(row.c810, true)}
+                          </td>
+                          <td className="py-2.5 px-3 text-center">
+                            {renderCell(row.c1112)}
+                          </td>
+                        </tr>
+                      ))}
+                    </React.Fragment>
+                  ))}
+                </tbody>
+                <tfoot>
+                  <tr className="bg-slate-50/80 border-t border-slate-200">
+                    <td className="py-3.5 px-5 text-xs text-slate-500 font-medium">
+                      Not sure which fits best?
                     </td>
-                    <td className="py-4 px-6 text-center">
-                      {typeof row.c810 === 'boolean' ? (
-                        row.c810 ? <Check className="w-5 h-5 text-emerald-500 mx-auto" /> : <span className="text-slate-300 font-bold">—</span>
-                      ) : (
-                        <span className="font-semibold text-slate-700">{row.c810}</span>
-                      )}
+                    <td className="py-3.5 px-3 text-center">
+                      <button
+                        type="button"
+                        onClick={() => setDemoModalOpen(true)}
+                        className="text-xs font-bold text-slate-700 hover:text-brand-600 transition-colors"
+                      >
+                        Book Demo →
+                      </button>
                     </td>
-                    <td className="py-4 px-6 text-center">
-                      {typeof row.c1112 === 'boolean' ? (
-                        row.c1112 ? <Check className="w-5 h-5 text-emerald-500 mx-auto" /> : <span className="text-slate-300 font-bold">—</span>
-                      ) : (
-                        <span className="font-semibold text-slate-700">{row.c1112}</span>
-                      )}
+                    <td className="py-3.5 px-3 text-center bg-brand-50/60 border-x border-brand-100/70">
+                      <button
+                        type="button"
+                        onClick={() => setDemoModalOpen(true)}
+                        className="inline-flex items-center justify-center px-3.5 py-1.5 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold shadow-sm transition-colors"
+                      >
+                        Book Demo
+                      </button>
+                    </td>
+                    <td className="py-3.5 px-3 text-center">
+                      <button
+                        type="button"
+                        onClick={() => setDemoModalOpen(true)}
+                        className="text-xs font-bold text-slate-700 hover:text-brand-600 transition-colors"
+                      >
+                        Book Demo →
+                      </button>
                     </td>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </tfoot>
+              </table>
+            </div>
           </div>
-        </div>
+        </section>
 
         {/* Bottom CTA */}
         <div className="bg-navy-950 text-white rounded-3xl p-8 sm:p-12 text-center flex flex-col items-center">

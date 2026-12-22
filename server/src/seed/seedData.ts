@@ -824,6 +824,7 @@ export async function seedDatabase() {
   // Real records will be created via teacher attendance logging.
 
   // 9. Assignments & Submissions
+  const today = new Date();
   const assignment1 = await Assignment.create({
     school: abcSchool._id,
     batch: batch1._id,
